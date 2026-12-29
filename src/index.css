@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Tailwind 4 cambió estos valores por defecto; así se ve igual que el prototipo. */
+@layer base {
+  *, ::before, ::after { border-color: var(--color-gray-200); }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+/* Zonas seguras (Android de borde a borde y móviles con muesca) */
+body {
+  background: var(--color-slate-50);
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+footer { padding-bottom: calc(0.75rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important; }
