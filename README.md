@@ -1,4 +1,4 @@
-# FotoHoja
+# PicPrint
 
 Aplicación open source para acomodar e imprimir fotos en medidas exactas. Funciona en el navegador (PWA) y en Android (Capacitor). Las fotos se procesan en el dispositivo y no se suben a ningún servidor.
 

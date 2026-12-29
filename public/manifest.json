@@ -1,6 +1,6 @@
 {
-  "name": "FotoHoja",
-  "short_name": "FotoHoja",
+  "name": "PicPrint",
+  "short_name": "PicPrint",
   "description": "Acomoda e imprime fotos en medidas exactas",
   "lang": "es",
   "start_url": "./",

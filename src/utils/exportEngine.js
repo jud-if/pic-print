@@ -134,8 +134,8 @@ async function saveFile(blob, name) {
     return `Descargado: ${name}`;
   }
   try {
-    await writeNative(blob, `FotoHoja/${name}`, Directory.Documents);
-    return `Guardado en Documentos/FotoHoja/${name}`;
+    await writeNative(blob, `PicPrint/${name}`, Directory.Documents);
+    return `Guardado en Documentos/PicPrint/${name}`;
   } catch {
     const uri = await writeNative(blob, name, Directory.Cache);
     await Share.share({ title: name, files: [uri] });
@@ -166,12 +166,12 @@ export async function printSheets(job) {
   const blob = await buildPdf(job);
 
   if (Capacitor.isNativePlatform()) {
-    const uri = await writeNative(blob, "fotohoja-print.pdf", Directory.Cache);
+    const uri = await writeNative(blob, "pic-print.pdf", Directory.Cache);
     try {
-      await PdfPrint.print({ path: uri, name: "FotoHoja", widthMm: job.W, heightMm: job.H });
+      await PdfPrint.print({ path: uri, name: "PicPrint", widthMm: job.W, heightMm: job.H });
       return "Revisa el tamaño de papel en el diálogo de impresión.";
     } catch {
-      await Share.share({ title: "Imprimir FotoHoja", files: [uri] });
+      await Share.share({ title: "Imprimir PicPrint", files: [uri] });
       return "Abre el PDF con tu app de impresión.";
     }
   }
