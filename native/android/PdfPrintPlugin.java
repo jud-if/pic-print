@@ -47,7 +47,7 @@ public class PdfPrintPlugin extends Plugin {
                 PrintManager manager = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
                 // Android mide el papel en milésimas de pulgada
                 PrintAttributes attributes = new PrintAttributes.Builder()
-                    .setMediaSize(new PrintAttributes.MediaSize("fotohoja", "PicPrint", mils(widthMm), mils(heightMm)))
+                    .setMediaSize(new PrintAttributes.MediaSize("picprint", "PicPrint", mils(widthMm), mils(heightMm)))
                     .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
                     .build();
                 manager.print(name, adapter(file, name), attributes);

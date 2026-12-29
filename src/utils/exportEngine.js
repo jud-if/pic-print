@@ -146,7 +146,7 @@ async function saveFile(blob, name) {
 const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
 
 export async function downloadPdf(job) {
-  return saveFile(await buildPdf(job), `fotohoja-${stamp()}.pdf`);
+  return saveFile(await buildPdf(job), `pic-print-${stamp()}.pdf`);
 }
 
 export async function downloadJpegs(job) {
@@ -154,7 +154,7 @@ export async function downloadJpegs(job) {
   let message = "";
   for (let p = 0; p < job.pages.length; p++) { // una hoja a la vez para ahorrar memoria
     const bytes = await canvasToJpeg(await renderPage(job, job.pages[p]));
-    message = await saveFile(new Blob([bytes], { type: "image/jpeg" }), `fotohoja-${id}-${p + 1}.jpg`);
+    message = await saveFile(new Blob([bytes], { type: "image/jpeg" }), `pic-print-${id}-${p + 1}.jpg`);
     await new Promise((r) => setTimeout(r, 300));
   }
   return job.pages.length > 1 ? `${job.pages.length} hojas JPEG exportadas.` : message;
@@ -178,7 +178,7 @@ export async function printSheets(job) {
 
   // Los navegadores móviles no imprimen un PDF desde un iframe de forma fiable.
   if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-    anchorDownload(blob, "fotohoja.pdf");
+    anchorDownload(blob, "pic-print.pdf");
     return "PDF descargado: ábrelo e imprímelo al 100 %.";
   }
 
